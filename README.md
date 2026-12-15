@@ -1,27 +1,27 @@
-## Hi, I'm Mayur Bipin Mishra 👋
+### Hi, I'm Mayur Bipin Mishra 👋
 
-**AI Software Developer | Python Full-Stack Developer | Final-Year B.E. Computer Engineering (2027)**  
+**Software & Applied AI Engineer | Final-Year B.E. Computer Engineering ('27)**  
 📍 Kalyan / Mumbai, Maharashtra, India
 
-I build practical backend systems, local-first document intelligence tools, deterministic LLM applications, and standalone PyTorch deep learning pipelines.
+I build practical backend systems, local-first document intelligence tools, deterministic LLM pipelines with automated verification, and standalone PyTorch vision and generative models.
 
 ---
 
 ### Featured Engineering Work
 
 - **[BHAI — Academic Study Orchestrator](https://github.com/Mxyur05/BHAI-Study-Orchestrator):** Deterministic academic workspace built with Next.js 15, TypeScript, and Zod featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer.
-- **[AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI):** Local-first bilingual document intelligence app built with Python, Flask, PyMuPDF, EasyOCR, BM25 retrieval, and local Ollama (`Qwen 3.5`) for page-cited Q&A and summarization.
-- **[GenAI Diffusion Models (PyTorch)](https://github.com/Mxyur05/GenAI-Diffusion-Models-PyTorch):** Conditional Denoising Diffusion Probabilistic Model (DDPM) built from scratch with a U-Net noise predictor, sinusoidal timestep embeddings, and Classifier-Free Guidance.
-- **[AI on Jetson — Edge Vision (PyTorch)](https://github.com/Mxyur05/AI-on-Jetson-Edge-Vision-PyTorch):** Standalone ResNet-18 and OpenCV computer vision pipeline for real-time image classification and 2D keypoint localization regression.
+- **[Campaign Budget Allocation Agent](https://github.com/Mxyur05/campaign-budget-agent):** Multi-provider AI agent and decoupled SQLite verification pipeline (`pytest`-tested) enforcing `as_of` / `settles_on` point-in-time data gates, secondary metric caps, and deterministic budget reconciliation.
+- **[AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI):** Local-first bilingual document intelligence engine built with Python, Flask, PyMuPDF, EasyOCR, BM25 hybrid retrieval, and local Ollama (Qwen 3.5) for page-cited Q&A and summarization.
 - **[VetanStack](https://github.com/Mxyur05/VetanStack):** Full-stack HR, IST-aware attendance, and automated payroll management platform built with Python, Flask, and MySQL/SQLite featuring a desktop-style UI and instant LAN mobile QR access.
-- **[Multilingual OCR Web App](https://github.com/Mxyur05/Optical-Character-Recognition):** Image text extraction, translation, and dual text-to-speech web application built with Python, Flask, and EasyOCR.
+- **[AI on Jetson — Edge Vision (PyTorch)](https://github.com/Mxyur05/AI-on-Jetson-Edge-Vision-PyTorch):** Standalone ResNet-18 and OpenCV computer vision pipeline for real-time image classification and 2D keypoint localization regression.
+- **[GenAI Diffusion Models (PyTorch)](https://github.com/Mxyur05/GenAI-Diffusion-Models-PyTorch):** Conditional Denoising Diffusion Probabilistic Model (DDPM) built from scratch with a U-Net noise predictor, sinusoidal timestep embeddings, and Classifier-Free Guidance.
 
 ---
 
 ### Core Stack
 
 - **Languages:** Python, TypeScript, JavaScript, SQL
-- **AI, ML & Vision:** PyTorch, OpenCV, EasyOCR, PyMuPDF, Tesseract, BM25, Ollama, Zod, Prompt & Evaluation Design
+- **AI, ML & Vision:** PyTorch, OpenCV, EasyOCR, PyMuPDF, Tesseract, BM25, Ollama, Zod, LLM Evaluation & Guardrails
 - **Backend & Web:** Flask, FastAPI, Django, Next.js 15, REST APIs, HTML5 / CSS3
 - **Databases & Tools:** MySQL, SQLite, PostgreSQL, Git, GitHub, pytest
 
