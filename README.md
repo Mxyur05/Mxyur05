@@ -40,3 +40,5 @@ I build practical backend systems, local-first document intelligence tools, dete
 ### Connect
 
 [![Email](https://img.shields.io/badge/Email-mishramayur4212@yahoo.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:mishramayur4212@yahoo.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Mxyur05-181717?style=flat&logo=github&logoColor=white)](https://github.com/Mxyur05)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-Syncing%20Post--AksharBodh%20Launch-0A66C2?style=flat&logo=linkedin&logoColor=white)
