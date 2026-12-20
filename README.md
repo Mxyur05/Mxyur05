@@ -10,7 +10,7 @@ I build practical backend systems, privacy-first document intelligence tools, de
 ### Featured Engineering Work
 
 - **[AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI-V1):** Privacy-first bilingual document intelligence engine built with Python, Flask, PyMuPDF, EasyOCR, and BM25 hybrid retrieval for page-cited Q&A and summarization.
-- **[Agentic-study-orchestrator]((https://github.com/Mxyur05/Agentic-study-orchestrator)):** Deterministic academic workspace built with Next.js 15, TypeScript, and Zod featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer.
+- **[Agentic-study-orchestrator](https://github.com/Mxyur05/Agentic-study-orchestrator):** Deterministic academic workspace built with Next.js 15, TypeScript, and Zod featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer.
 - **[Campaign Budget Allocation Agent](https://github.com/Mxyur05/campaign-budget-agent):** Multi-provider AI agent and decoupled SQLite verification pipeline (`pytest`-tested) enforcing `as_of` / `settles_on` point-in-time data gates, secondary metric caps, and deterministic budget reconciliation.
 - **[VetanStack](https://github.com/Mxyur05/VetanStack):** Full-stack HR, IST-aware attendance, and automated payroll management platform built with Python, Flask, and MySQL/SQLite featuring a desktop-style UI and instant LAN mobile QR access.
 - **[Hotel OTA Intelligence Platform (Showcase)](https://github.com/Mxyur05/hotel-ota-intelligence-platform-showcase):** Sanitized architecture showcase for a Django, Selenium, and Playwright rate-normalization and coupon-recommendation pipeline.
