@@ -1,0 +1,41 @@
+name: Build Animated Terminal Banner
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/ascii-banner.yml'
+      - 'scripts/generate_banner.py'
+  schedule:
+    - cron: '0 0 * * *'   # runs daily at 00:00 UTC (5:30 AM IST)
+  workflow_dispatch:       # lets you run manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  build-banner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate animated SVG banner
+        run: python3 scripts/generate_banner.py
+
+      - name: Commit updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mxyur05-terminal.svg
+          if git diff --staged --quiet; then
+            echo "Banner unchanged - skipping commit."
+          else
+            git commit -m "chore: update animated terminal banner"
+            git push
+          fi
