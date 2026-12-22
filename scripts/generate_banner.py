@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate animated retro terminal SVG banner (no external packages needed)."""
 
+import html
 import random
 import xml.etree.ElementTree as ET
 
@@ -12,9 +13,9 @@ TOP_BADGE = "GITHUB"
 FULL_NAME = "MAYUR BIPIN MISHRA"
 ROLE_TEXT = "[ SOFTWARE & APPLIED AI ENGINEER ]"
 BOTTOM_BADGES = [
-    "2X NVIDIA DLI",
-    "MISHRAMAYUR4212@YAHOO.COM",
-    "B.E. '27 · MUMBAI",
+    ("2X NVIDIA DLI", "#34d399"),
+    ("mishramayur4212@yahoo.com", "#f8fafc"),
+    ("B.E. '27 · MUMBAI", "#38bdf8"),
 ]
 
 # 7-row pixel font for hero text ('y' uses 8 rows for descender)
@@ -32,14 +33,14 @@ HERO_FONT = {
     "5": ["111111", "110000", "111110", "000011", "000011", "110011", "011110"],
 }
 
-# 5x7 crisp bitmap font (renders identically on every OS and browser)
+# 5x7 crisp bitmap font for short headers
 SMALL_FONT = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
     "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
     "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
     "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-    "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    "F": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     "G": ["01111", "10000", "10000", "10111", "10001", "10001", "01110"],
     "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
     "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
@@ -59,10 +60,8 @@ SMALL_FONT = {
     "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
     "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
     "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
-    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
     "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
     "&": ["01100", "10010", "01100", "10101", "10010", "10010", "01101"],
-    "@": ["01110", "10001", "10111", "10101", "10111", "10000", "01110"],
     "[": ["01110", "01000", "01000", "01000", "01000", "01000", "01110"],
     "]": ["01110", "00010", "00010", "00010", "00010", "00010", "01110"],
     ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
@@ -70,19 +69,6 @@ SMALL_FONT = {
     "·": ["00000", "00000", "00000", "00100", "00000", "00000", "00000"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
-
-
-def bitmap_width(text, font, px, gap):
-    return (sum(len(font[ch][0]) for ch in text) + gap * (len(text) - 1)) * px
-
-
-def fit_bitmap_params(text, font, max_w, preferred_px=2.0, preferred_gap=0.9):
-    px = preferred_px
-    gap = preferred_gap
-    while px > 1.1 and bitmap_width(text, font, px, gap) > max_w:
-        px -= 0.1
-        gap = max(0.5, gap - 0.05)
-    return round(px, 2), round(gap, 2)
 
 
 def render_bitmap_path(text, font, cx, cy, px=3.0, gap=1.0):
@@ -135,7 +121,7 @@ def build_svg():
     W, H = 840, 396
     rng = random.Random(42)
 
-    # Subtle edge-only binary rain for a cleaner, more formal frame
+    # Subtle edge-only binary rain so the center stays high-contrast
     rain_paths = []
     edge_xs = [10, 22, 810, 822]
     for idx, x in enumerate(edge_xs):
@@ -154,7 +140,7 @@ def build_svg():
                     f"M{x},{yy+2}h1.5v4h-1.5zM{x+3.5},{yy+2}h1.5v4h-1.5z"
                 )
         rain_paths.append(
-            f'    <path d="{"".join(d)}" fill="{col}" opacity="0.32" class="rain" '
+            f'    <path d="{"".join(d)}" fill="{col}" opacity="0.28" class="rain" '
             f'style="animation-duration:{dur}s;animation-delay:{delay}s"/>'
         )
     rain_block = "\n".join(rain_paths)
@@ -195,36 +181,29 @@ def build_svg():
     gh_bw = round(max(132.0, w_gh + 48.0), 1)
     gh_bx = round(420.0 - gh_bw / 2.0, 1)
 
-    # Equal-width 3-column bottom grid for balanced, formal proportions
-    inner_x, inner_w = 60.0, 720.0
-    cols = len(BOTTOM_BADGES)
-    col_gap = 18.0
-    col_w = round((inner_w - col_gap * (cols - 1)) / cols, 1)
+    # Weighted 3-column grid so the email address stays crisp and readable
+    widths = [180.0, 344.0, 180.0]
+    gap = 8.0
+    x_cur = 60.0
     badge_elems = []
-    for i, lbl in enumerate(BOTTOM_BADGES):
-        bx_r = round(inner_x + i * (col_w + col_gap), 1)
-        bcx = bx_r + col_w / 2.0
-        b_px, b_gap = fit_bitmap_params(lbl, SMALL_FONT, col_w - 28.0, 1.9, 0.9)
-        p_lbl, _ = render_bitmap_path(lbl, SMALL_FONT, bcx, 324, px=b_px, gap=b_gap)
+    for (lbl, color), bw in zip(BOTTOM_BADGES, widths):
+        bx_r = round(x_cur, 1)
+        bcx = round(bx_r + bw / 2.0, 1)
+        safe_lbl = html.escape(lbl)
         badge_elems.append(
-            f'    <rect x="{bx_r}" y="304" width="{col_w}" height="40" rx="4" '
-            f'fill="#070d16" stroke="#334155" stroke-width="1.2"/>\n'
-            f'    <path d="{p_lbl}" fill="#e2e8f0"/>'
+            f'    <rect x="{bx_r}" y="304" width="{bw}" height="42" rx="4" '
+            f'fill="#09111b" stroke="#334155" stroke-width="1.2"/>\n'
+            f'    <text x="{bcx}" y="330" text-anchor="middle" fill="{color}" '
+            f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="13.5" font-weight="600" letter-spacing="0.4">{safe_lbl}</text>'
         )
+        x_cur += bw + gap
     badges_block = "\n".join(badge_elems)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Mxyur05 — Mayur Bipin Mishra">
   <defs>
     <clipPath id="cardClip"><rect x="0" y="0" width="{W}" height="{H}" rx="12"/></clipPath>
     <clipPath id="innerClip"><rect x="36" y="24" width="{W - 72}" height="{H - 48}" rx="6"/></clipPath>
-    <filter id="glowCyan" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.1" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowGreen" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="1.1" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
   <style>
     .rain {{ animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }}
@@ -240,13 +219,13 @@ def build_svg():
     <rect x="34" y="22" width="{W - 68}" height="{H - 44}" rx="8" fill="#060b12" fill-opacity="0.96"/>
     <rect x="36" y="24" width="{W - 72}" height="{H - 48}" rx="6" fill="none" stroke="#1e293b" stroke-width="1.2"/>
     <rect x="{gh_bx}" y="54" width="{gh_bw}" height="32" rx="4" fill="#09111b" stroke="#334155" stroke-width="1.2"/>
-    <path d="{p_gh}" fill="#94a3b8"/>
+    <path d="{p_gh}" fill="#cbd5e1"/>
     <line x1="60" y1="102" x2="780" y2="102" stroke="#1e293b" stroke-width="1"/>
     <path d="{gt_sh}" fill="#0c4a6e"/>
-    <path d="{gt_fg}" fill="#38bdf8" filter="url(#glowCyan)"/>
+    <path d="{gt_fg}" fill="#38bdf8"/>
     <path d="{txt_sh}" fill="#0f172a"/>
-    <path d="{txt_fg}" fill="#f8fafc" filter="url(#glowCyan)"/>
-    <g class="cursor" filter="url(#glowGreen)">
+    <path d="{txt_fg}" fill="#f8fafc"/>
+    <g class="cursor">
       <path d="{cur_sh}" fill="#064e3b"/>
       <path d="{cur_fg}" fill="#34d399"/>
     </g>
