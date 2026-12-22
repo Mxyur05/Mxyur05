@@ -1,6 +1,7 @@
 <p align="center">
   <img src="./mxyur05-terminal.svg" alt="Mxyur05 — Mayur Bipin Mishra" width="100%" />
 </p>
+
 ### Hi, I'm Mayur Bipin Mishra 👋
 
 **Software & Applied AI Engineer | Final-Year B.E. Computer Engineering ('27)**  
