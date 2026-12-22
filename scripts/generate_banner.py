@@ -121,13 +121,16 @@ def build_svg():
     W, H = 840, 396
     rng = random.Random(42)
 
-    # Subtle edge-only binary rain so the center stays high-contrast
+    # Stronger background binary rain: brighter edges + subtle center columns
     rain_paths = []
-    edge_xs = [10, 22, 810, 822]
-    for idx, x in enumerate(edge_xs):
-        dur = round(rng.uniform(5.8, 9.2), 2)
+    edge_xs = [8, 18, 28, 804, 814, 824]
+    mid_xs = list(range(54, W - 48, 48))
+    for idx, x in enumerate(edge_xs + mid_xs):
+        is_edge = x in edge_xs
+        dur = round(rng.uniform(4.2, 8.2), 2)
         delay = round(rng.uniform(-8.5, 0.0), 2)
         col = "#38bdf8" if idx % 2 == 0 else "#34d399"
+        op = "0.52" if is_edge else "0.14"
         d = []
         for k in range(56):
             bit = rng.choice(["0", "1", "1", "0", " "])
@@ -140,10 +143,22 @@ def build_svg():
                     f"M{x},{yy+2}h1.5v4h-1.5zM{x+3.5},{yy+2}h1.5v4h-1.5z"
                 )
         rain_paths.append(
-            f'    <path d="{"".join(d)}" fill="{col}" opacity="0.28" class="rain" '
+            f'    <path d="{"".join(d)}" fill="{col}" opacity="{op}" class="rain" '
             f'style="animation-duration:{dur}s;animation-delay:{delay}s"/>'
         )
     rain_block = "\n".join(rain_paths)
+
+    # Subtle background terminal grid lines
+    grid_lines = []
+    for gx in range(48, W - 40, 28):
+        grid_lines.append(
+            f'    <line x1="{gx}" y1="24" x2="{gx}" y2="{H - 24}" stroke="#1e293b" stroke-width="0.6" opacity="0.45"/>'
+        )
+    for gy in range(36, H - 24, 28):
+        grid_lines.append(
+            f'    <line x1="36" y1="{gy}" x2="{W - 36}" y2="{gy}" stroke="#1e293b" stroke-width="0.6" opacity="0.35"/>'
+        )
+    grid_block = "\n".join(grid_lines)
 
     px_h, gap_h = 7.6, 1.0
     total_cells = (
@@ -181,7 +196,6 @@ def build_svg():
     gh_bw = round(max(132.0, w_gh + 48.0), 1)
     gh_bx = round(420.0 - gh_bw / 2.0, 1)
 
-    # Weighted 3-column grid so the email address stays crisp and readable
     widths = [180.0, 344.0, 180.0]
     gap = 8.0
     x_cur = 60.0
@@ -192,7 +206,7 @@ def build_svg():
         safe_lbl = html.escape(lbl)
         badge_elems.append(
             f'    <rect x="{bx_r}" y="304" width="{bw}" height="42" rx="4" '
-            f'fill="#09111b" stroke="#334155" stroke-width="1.2"/>\n'
+            f'fill="#09111b" fill-opacity="0.96" stroke="#334155" stroke-width="1.2"/>\n'
             f'    <text x="{bcx}" y="330" text-anchor="middle" fill="{color}" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
             f'font-size="13.5" font-weight="600" letter-spacing="0.4">{safe_lbl}</text>'
@@ -208,33 +222,42 @@ def build_svg():
   <style>
     .rain {{ animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }}
     @keyframes fall {{ 0% {{ transform: translateY(-100px); }} 100% {{ transform: translateY(100px); }} }}
-    .cursor {{ animation: blink 1.05s steps(1, end) infinite; }}
-    @keyframes blink {{ 0%, 52% {{ opacity: 1; }} 52.01%, 100% {{ opacity: 0; }} }}
-    .scanline {{ animation: scan 7.5s linear infinite; }}
-    @keyframes scan {{ 0% {{ transform: translateY(-10px); opacity: 0; }} 10% {{ opacity: 0.14; }} 90% {{ opacity: 0.14; }} 100% {{ transform: translateY(390px); opacity: 0; }} }}
+    .cursor {{ animation: blink 0.85s steps(1, end) infinite; }}
+    @keyframes blink {{ 0%, 50% {{ opacity: 1; }} 50.01%, 100% {{ opacity: 0; }} }}
+    .crt-flicker {{ animation: crtFlicker 0.24s steps(2, end) infinite; }}
+    @keyframes crtFlicker {{ 0% {{ opacity: 0.94; }} 50% {{ opacity: 1; }} 100% {{ opacity: 0.96; }} }}
+    .bg-pulse {{ animation: bgPulse 3.2s ease-in-out infinite; }}
+    @keyframes bgPulse {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
+    .scanline {{ animation: scan 4.2s linear infinite; }}
+    @keyframes scan {{ 0% {{ transform: translateY(-10px); opacity: 0; }} 12% {{ opacity: 0.34; }} 88% {{ opacity: 0.34; }} 100% {{ transform: translateY(390px); opacity: 0; }} }}
   </style>
   <g clip-path="url(#cardClip)">
     <rect x="0" y="0" width="{W}" height="{H}" fill="#050a0e"/>
+    <g class="bg-pulse">
+{grid_block}
 {rain_block}
-    <rect x="34" y="22" width="{W - 68}" height="{H - 44}" rx="8" fill="#060b12" fill-opacity="0.96"/>
-    <rect x="36" y="24" width="{W - 72}" height="{H - 48}" rx="6" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="{gh_bx}" y="54" width="{gh_bw}" height="32" rx="4" fill="#09111b" stroke="#334155" stroke-width="1.2"/>
-    <path d="{p_gh}" fill="#cbd5e1"/>
-    <line x1="60" y1="102" x2="780" y2="102" stroke="#1e293b" stroke-width="1"/>
+    </g>
+    <g class="crt-flicker">
+      <rect x="34" y="22" width="{W - 68}" height="{H - 44}" rx="8" fill="#060b12" fill-opacity="0.86"/>
+      <rect x="36" y="24" width="{W - 72}" height="{H - 48}" rx="6" fill="none" stroke="#334155" stroke-width="1.3"/>
+    </g>
+    <rect x="{gh_bx}" y="54" width="{gh_bw}" height="32" rx="4" fill="#09111b" stroke="#475569" stroke-width="1.2"/>
+    <path d="{p_gh}" fill="#e2e8f0"/>
+    <line x1="60" y1="102" x2="780" y2="102" stroke="#334155" stroke-width="1"/>
     <path d="{gt_sh}" fill="#0c4a6e"/>
     <path d="{gt_fg}" fill="#38bdf8"/>
     <path d="{txt_sh}" fill="#0f172a"/>
-    <path d="{txt_fg}" fill="#f8fafc"/>
+    <path d="{txt_fg}" fill="#ffffff"/>
     <g class="cursor">
       <path d="{cur_sh}" fill="#064e3b"/>
       <path d="{cur_fg}" fill="#34d399"/>
     </g>
-    <line x1="60" y1="200" x2="780" y2="200" stroke="#1e293b" stroke-width="1"/>
-    <path d="{p_name}" fill="#f8fafc"/>
+    <line x1="60" y1="200" x2="780" y2="200" stroke="#334155" stroke-width="1"/>
+    <path d="{p_name}" fill="#ffffff"/>
     <path d="{p_role}" fill="#34d399"/>
 {badges_block}
     <g clip-path="url(#innerClip)">
-      <rect x="36" y="-8" width="{W - 72}" height="2" fill="#38bdf8" opacity="0.14" class="scanline"/>
+      <rect x="36" y="-8" width="{W - 72}" height="3" fill="#38bdf8" opacity="0.32" class="scanline"/>
     </g>
   </g>
 </svg>"""
