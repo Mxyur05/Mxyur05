@@ -15,7 +15,7 @@ ROLE_TEXT = "[ SOFTWARE & APPLIED AI ENGINEER ]"
 BOTTOM_BADGES = [
     ("2X NVIDIA DLI", "#34d399"),
     ("mishramayur4212@yahoo.com", "#f8fafc"),
-    ("B.E. '27 · MUMBAI", "#38bdf8"),
+    ("B.E. '27 Â· MUMBAI", "#38bdf8"),
 ]
 
 # 7-row pixel font for hero text ('y' uses 8 rows for descender)
@@ -66,7 +66,7 @@ SMALL_FONT = {
     "]": ["01110", "00010", "00010", "00010", "00010", "00010", "01110"],
     ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
     "'": ["00100", "00100", "01000", "00000", "00000", "00000", "00000"],
-    "·": ["00000", "00000", "00000", "00100", "00000", "00000", "00000"],
+    "Â·": ["00000", "00000", "00000", "00100", "00000", "00000", "00000"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
 
@@ -214,7 +214,7 @@ def build_svg():
         x_cur += bw + gap
     badges_block = "\n".join(badge_elems)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Mxyur05 — Mayur Bipin Mishra">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Mxyur05 â€” Mayur Bipin Mishra">
   <defs>
     <clipPath id="cardClip"><rect x="0" y="0" width="{W}" height="{H}" rx="12"/></clipPath>
     <clipPath id="innerClip"><rect x="36" y="24" width="{W - 72}" height="{H - 48}" rx="6"/></clipPath>
