@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./mxyur05-ascii-terminal.gif" alt="Mayur Bipin Mishra — @Mxyur05 ASCII Terminal Banner" width="100%" />
+</p>
 ### Hi, I'm Mayur Bipin Mishra 👋
 
 **Software & Applied AI Engineer | Final-Year B.E. Computer Engineering ('27)**  
