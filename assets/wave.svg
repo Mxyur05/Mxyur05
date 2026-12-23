@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="waving hand">
+  <style>
+    .hand {
+      transform-box: fill-box;
+      transform-origin: 70% 70%;
+      animation: wave 2.2s ease-in-out infinite;
+    }
+    @keyframes wave {
+      0%   { transform: rotate(0deg); }
+      10%  { transform: rotate(16deg); }
+      20%  { transform: rotate(-10deg); }
+      30%  { transform: rotate(14deg); }
+      40%  { transform: rotate(-6deg); }
+      50%  { transform: rotate(10deg); }
+      60%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+  <text class="hand" x="4" y="28" font-size="25" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">&#x1F44B;</text>
+</svg>
