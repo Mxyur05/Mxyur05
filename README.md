@@ -14,12 +14,7 @@
     Building practical backend systems, privacy-first document intelligence tools, deterministic LLM pipelines with automated verification, and standalone PyTorch vision and generative models.
   </p>
 
-  <p>
-    <img src="https://komarev.com/ghpvc/?username=Mxyur05&style=flat-square&color=0284c7&labelColor=050a0e&label=views" alt="Profile views" />
-    <a href="mailto:mishramayur4212@yahoo.com"><img src="https://img.shields.io/badge/Email-mishramayur4212%40yahoo.com-050a0e?style=flat-square&logo=yahoo&logoColor=38bdf8&labelColor=0f172a" alt="Email" /></a>
-    <a href="https://www.linkedin.com/in/mishramayur4212"><img src="https://img.shields.io/badge/LinkedIn-mishramayur4212-050a0e?style=flat-square&logo=linkedin&logoColor=38bdf8&labelColor=0f172a" alt="LinkedIn" /></a>
-    <a href="https://github.com/Mxyur05"><img src="https://img.shields.io/badge/GitHub-Mxyur05-050a0e?style=flat-square&logo=github&logoColor=38bdf8&labelColor=0f172a" alt="GitHub" /></a>
-  </p>
+  <p><a href="mailto:mishramayur4212@yahoo.com"><img src="./assets/icon-email.svg" width="38" height="38" alt="Email" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/mishramayur4212"><img src="./assets/icon-linkedin.svg" width="38" height="38" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://github.com/Mxyur05"><img src="./assets/icon-github.svg" width="38" height="38" alt="GitHub" /></a></p>
 
 </div>
 
