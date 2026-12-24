@@ -54,23 +54,42 @@
 
 ---
 
+
 ## Achievements
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/GitHub-Pull%20Shark-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Pull Shark" />
-<img src="https://img.shields.io/badge/GitHub-YOLO-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="YOLO" />
-<img src="https://img.shields.io/badge/GitHub-Quickdraw-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Quickdraw" />
+<!-- GitHub Achievements -->
+<a href="https://github.com/Mxyur05"><img src="https://img.shields.io/badge/GitHub-Pull%20Shark-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Pull Shark" /></a>
+<a href="https://github.com/Mxyur05"><img src="https://img.shields.io/badge/GitHub-YOLO-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="YOLO" /></a>
+<a href="https://github.com/Mxyur05"><img src="https://img.shields.io/badge/GitHub-Quickdraw-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Quickdraw" /></a>
 
 <br />
 
-<img src="https://img.shields.io/badge/NVIDIA%20DLI-2x%20Certified-166534?style=flat-square&amp;labelColor=0d1117&amp;logo=nvidia&amp;logoColor=76b900" alt="NVIDIA DLI 2x Certified" />
-<img src="https://img.shields.io/badge/Google%20Cloud-Badge%20Rush%202026%20Winner-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=60a5fa" alt="Google Cloud Badge Rush 2026 Winner" />
-<img src="https://img.shields.io/badge/Anthropic-AI%20Fluency%20for%20Builders-7c2d12?style=flat-square&amp;labelColor=0d1117&amp;logo=anthropic&amp;logoColor=fdba74" alt="Anthropic AI Fluency for Builders" />
-<a href="https://academy.claude.com/verify/0b4655193724d3e49e67285966bf7435">
-  <img alt="Anthropic - Building with the Claude API" src="https://img.shields.io/badge/Anthropic-Building%20with%20the%20Claude%20API-C15F3C?style=flat-square&amp;logo=anthropic&amp;logoColor=white" />
-</a>
-<img src="https://img.shields.io/badge/AICTE--EduSkills-11%20Tracks%20%C2%B7%20Grade%20O%20(100%25)-334155?style=flat-square&amp;labelColor=0d1117" alt="AICTE-EduSkills 11 Tracks Grade O (100%)" />
+<!-- AI, LLM & Applied AI -->
+<a href="https://url8792.mail.anthropic.com/ls/click?upn=u001.rFcAmKXLOm9u6wLRWHIUYb64RDOD-2FvQs7cuOHFX1iGqySrqzPOeKEkY3iaO6sII0XOH-2FlQdX3qQ0DfJyc-2FMaJonEKrfraXa9OLPsneY44vs-3DvS3S_GEJy7B7kqGxu2cEYWjw94VIHVdHTl0rQegtv4-2BAuI846uRFp0CCEX4J4pvJsBuRCjRTtZGFPY6eaynRqxzzCsW-2FJNrffFPa9NLwSzt8Ftc-2F2-2F-2FPVBJ2Zyf6w6QEiHQ-2Bf6xO90EJ7aB7qXzOzM-2BRanB7PuOfbMZiQye7K4WoU66wvFC9xk-2FoiyLD97WqYPcwSwXud8EDtexMI6AJWrFZUCSed-2Bh-2BHUpPjo9RKFdPL22II7j9FB8fRp-2Fe4pB-2FpxPZSBKrZZLSbc1e985PsPa5fOcs5n5EnhLrVSn-2F0TPrNcBEQzzx10H-2F8eB55nPjCcCrasXQpB2KMBJCwXPIdBfsXtFXsQFFmrwFSxPQY5EqDGA2q7gliqVOutwzPasmPe4a5"><img src="https://img.shields.io/badge/Anthropic-Claude%20API-7c2d12?style=flat-square&amp;labelColor=0d1117&amp;logo=anthropic&amp;logoColor=fdba74" alt="Building with the Claude API" /></a>
+<a href="https://url8792.mail.anthropic.com/ls/click?upn=u001.rFcAmKXLOm9u6wLRWHIUYb64RDOD-2FvQs7cuOHFX1iGrTwSfegCLDkWfWGB0tfnDJ-2BjL1MJSC6vmYus6kxMXcegIvMC9CjnaHXQum-2BlSTXiM-3D86EL_GEJy7B7kqGxu2cEYWjw94VIHVdHTl0rQegtv4-2BAuI846uRFp0CCEX4J4pvJsBuRCjRTtZGFPY6eaynRqxzzCsW-2FJNrffFPa9NLwSzt8Ftc-2F2-2F-2FPVBJ2Zyf6w6QEiHQ-2BfeKbAVp7uyPtrddIBR5RXYefHCxiC0bJDon9n-2B9Xnthm9XpRazmcnfcHryA95-2FaQCfYAdgh7invYoxQeuKlNAALSy4ZRXyyfU5Qh2Eb4d7jkWV94fxgU-2BV4FzGUrHZGcd9mtLZgaGBx-2F5p6YHvKK6SDZlGrykcx1pL1sEodh5xAuDGCcDPDYdeUPecaPRqVyWWV7zZaxGUlQnsKkO3Ky5cotmxR72wB9nbuTGomSrvdpIJtYd-2BKG5hKiVRtL23JqX"><img src="https://img.shields.io/badge/Anthropic-AI%20Fluency-7c2d12?style=flat-square&amp;labelColor=0d1117&amp;logo=anthropic&amp;logoColor=fdba74" alt="AI Fluency for Builders" /></a>
+<img src="https://img.shields.io/badge/NVIDIA%20DLI-Diffusion%20Models-14532d?style=flat-square&amp;labelColor=0d1117&amp;logo=nvidia&amp;logoColor=86efac" alt="NVIDIA DLI - Generative AI with Diffusion Models (ID: TTLgT1FWTCu57Ig0N80uGA)" />
+<img src="https://img.shields.io/badge/NVIDIA%20DLI-Jetson%20Nano%20AI-14532d?style=flat-square&amp;labelColor=0d1117&amp;logo=nvidia&amp;logoColor=86efac" alt="NVIDIA DLI - Getting Started with AI on Jetson Nano (ID: iCP1KsekSOe021E-Vx9V5g)" />
+
+<br />
+
+<!-- Google Cloud & AWS -->
+<a href="https://media.geeksforgeeks.org/auth-certificates/1795804200/d57c80eb2b8c7b6fa760e94d1ba95a88.png"><img src="https://img.shields.io/badge/Google%20Cloud-Badge%20Rush%202026%20Winner-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="Google Cloud x GeeksforGeeks Badge Rush 2026 Winner" /></a>
+<a href="https://www.credly.com/go/9aBCdOHGZDOk0sxsE5m2yQ"><img src="https://img.shields.io/badge/Google%20Cloud-Gemini%20Enterprise%20App-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="Create Your First Gemini Enterprise Application" /></a>
+<a href="https://www.credly.com/go/IZqN73gWGsXTmBmu1vfQvg"><img src="https://img.shields.io/badge/Google%20Cloud-Compute%20Basics-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="The Basics of Google Cloud Compute" /></a>
+<a href="https://www.credly.com/go/hzfr5w2MyTTjXv2IyTmcLw"><img src="https://img.shields.io/badge/Google%20Cloud-IAM%20%26%20Service%20Accounts-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="Configure Service Accounts and IAM Roles" /></a>
+<a href="https://www.credly.com/go/dBbUB5qznIElfp57Ld5SmQ"><img src="https://img.shields.io/badge/Google%20Cloud-Speech%20%26%20Language%20APIs-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="Implement Speech and Language Solutions" /></a>
+<a href="https://www.credly.com/go/LOrLVC49eq0GmNbSK8RQ0w"><img src="https://img.shields.io/badge/Google%20Cloud-Cloud%20Vision%20API-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=93c5fd" alt="Analyze Images with the Cloud Vision API" /></a>
+<a href="https://certificate.codevipassana.dev/"><img src="https://img.shields.io/badge/Google-Code%20Vipassana%20S16-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=google&amp;logoColor=93c5fd" alt="Code Vipassana Season 16" /></a>
+<a href="https://www.credly.com/go/DKLY3CCr"><img src="https://img.shields.io/badge/AWS%20Academy-Cloud%20Foundations-78350f?style=flat-square&amp;labelColor=0d1117" alt="AWS Academy Graduate - Cloud Foundations" /></a>
+
+<br />
+
+<!-- Hackathons & AI/ML Programs -->
+<a href="https://github.com/Mxyur05/campaign-budget-agent"><img src="https://img.shields.io/badge/HackerRank-Orchestrate%20Dec'26-14532d?style=flat-square&amp;labelColor=0d1117&amp;logo=hackerrank&amp;logoColor=4ade80" alt="HackerRank Orchestrate Dec 2026" /></a>
+<a href="https://drive.google.com/file/d/1BPCIrrXlI8sl8JSNMguvo5qnPCgB-vxR/view?usp=drivesdk"><img src="https://img.shields.io/badge/Honeywell-Future%20Skills%20AI%20(80h)-7f1d1d?style=flat-square&amp;labelColor=0d1117" alt="Honeywell Future Skills Edge Program - AI" /></a>
+<a href="https://aicte-internship.eduskillsfoundation.org/"><img src="https://img.shields.io/badge/AICTE--EduSkills-GenAI%20%7C%20DL%20%7C%20LLMs-0f766e?style=flat-square&amp;labelColor=0d1117" alt="AICTE-EduSkills Virtual Internships (GenAI, DL & LLMs)" /></a>
 
 </div>
 
@@ -78,13 +97,14 @@
 
 ## Experience & Credentials
 
-- **Full Stack Engineer Intern &mdash; Online Vacations** *(Aug 2026 &ndash; Oct 2026, Navi Mumbai)* &middot; Built backend workflows and database integrations for a Hotel OTA Intelligence Suite and Payroll Management System.
-- **NVIDIA DLI Certified** &middot; *Generative AI with Diffusion Models* (`TTLgT1FWTCu57Ig0N80uGA`) &amp; *Getting Started with AI on Jetson Nano* (`iCP1KsekSOe021E-Vx9V5g`)
-- **Google Cloud &times; GeeksforGeeks Badge Rush 2026 Winner** &middot; Earned 5 Google Cloud Skill Badges
-- **Anthropic / Claude Academy** · *Building with the Claude API* & *AI Fluency for Builders*
-- **AICTE-EduSkills Virtual Internships (Cohorts 9&ndash;19)** &middot; Completed 11 tracks, achieving **Grade O (100%)** in *Generative AI, Deep Learning &amp; Language Models*
+- **Anthropic (Claude Academy):** Building with the Claude API (Dec 2026) · AI Fluency for Builders (Nov 2026)
+- **NVIDIA DLI:** Generative AI with Diffusion Models (`TTLgT1FWTCu57Ig0N80uGA`) · Getting Started with AI on Jetson Nano (`iCP1KsekSOe021E-Vx9V5g`)
+- **Google Cloud:** [Badge Rush 2026 Winner](https://media.geeksforgeeks.org/auth-certificates/1795804200/d57c80eb2b8c7b6fa760e94d1ba95a88.png) · 5 Verified Skill Badges ([Gemini Enterprise App](https://www.credly.com/go/9aBCdOHGZDOk0sxsE5m2yQ), [Compute Basics](https://www.credly.com/go/IZqN73gWGsXTmBmu1vfQvg), [IAM & Service Accounts](https://www.credly.com/go/hzfr5w2MyTTjXv2IyTmcLw), [Speech & Language APIs](https://www.credly.com/go/dBbUB5qznIElfp57Ld5SmQ), [Cloud Vision API](https://www.credly.com/go/LOrLVC49eq0GmNbSK8RQ0w)) · [Code Vipassana S16](https://certificate.codevipassana.dev/)
+- **AWS Academy:** [Cloud Foundations – Training Badge](https://www.credly.com/go/DKLY3CCr) (20 hrs, Mar 2026)
+- **Competitions:** HackerRank Orchestrate Dec '26 ([Campaign Budget Allocation Agent](https://github.com/Mxyur05/campaign-budget-agent)) · Gemini for Bharat Challenge (AI Career Saathi)
+- **AI/ML Programs:** AICTE–EduSkills Virtual Internships (GenAI, DL & LLMs, Grade O) · Honeywell Future Skills Edge AI (80 hrs)
+- **GitHub Achievements:** Pull Shark · YOLO · Quickdraw
 
----
 
 ---
 
