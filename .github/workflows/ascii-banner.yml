@@ -6,12 +6,17 @@ on:
     paths:
       - '.github/workflows/ascii-banner.yml'
       - 'scripts/generate_banner.py'
+      - 'scripts/bump_readme_cache.py'
   schedule:
-    - cron: '0 0 * * *'   # runs daily at 00:00 UTC (5:30 AM IST)
-  workflow_dispatch:       # lets you run manually from the Actions tab
+    - cron: '30 19 * * *'   # daily at 19:30 UTC (1:00 AM IST)
+  workflow_dispatch:        # manual trigger from the Actions tab
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
 
 jobs:
   build-banner:
@@ -28,14 +33,18 @@ jobs:
       - name: Generate animated SVG banner
         run: python3 scripts/generate_banner.py
 
-      - name: Commit updated SVG
+      - name: Refresh README image cache-busters
+        run: python3 scripts/bump_readme_cache.py
+
+      - name: Commit updated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mxyur05-terminal.svg
+          git add mxyur05-terminal.svg README.md
           if git diff --staged --quiet; then
-            echo "Banner unchanged - skipping commit."
+            echo "No changes to commit."
           else
-            git commit -m "chore: update animated terminal banner"
+            git commit -m "chore: refresh profile banner and stats cache"
+            git pull --rebase origin main
             git push
           fi
