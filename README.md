@@ -54,6 +54,17 @@
 
 ---
 
+## Achievements
+
+![Pull Shark](https://img.shields.io/badge/GitHub-Pull%20Shark-1f2937?style=for-the-badge&logo=github)
+![YOLO](https://img.shields.io/badge/GitHub-YOLO-1f2937?style=for-the-badge&logo=github)
+![Quickdraw](https://img.shields.io/badge/GitHub-Quickdraw-1f2937?style=for-the-badge&logo=github)
+![NVIDIA DLI](https://img.shields.io/badge/NVIDIA%20DLI-2x%20Certified-76b900?style=for-the-badge&logo=nvidia)
+![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Badge%20Rush%202026%20Winner-4285f4?style=for-the-badge&logo=googlecloud)
+![Claude Academy](https://img.shields.io/badge/Anthropic-AI%20Fluency-d97757?style=for-the-badge)
+
+---
+
 ### Experience &amp; Credentials
 
 - **Full Stack Engineer Intern &mdash; Online Vacations** *(Aug 2026 &ndash; Oct 2026, Navi Mumbai)* &middot; Built backend workflows and database integrations for a Hotel OTA Intelligence Suite and Payroll Management System.
