@@ -56,12 +56,32 @@
 
 ## Achievements
 
+<div align="center">
+
+<img src="https://img.shields.io/badge/GitHub-Pull%20Shark-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Pull Shark" />
+<img src="https://img.shields.io/badge/GitHub-YOLO-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="YOLO" />
+<img src="https://img.shields.io/badge/GitHub-Quickdraw-0c4a6e?style=flat-square&amp;labelColor=0d1117&amp;logo=github&amp;logoColor=38bdf8" alt="Quickdraw" />
+
+<br />
+
+<img src="https://img.shields.io/badge/NVIDIA%20DLI-2x%20Certified-166534?style=flat-square&amp;labelColor=0d1117&amp;logo=nvidia&amp;logoColor=76b900" alt="NVIDIA DLI 2x Certified" />
+<img src="https://img.shields.io/badge/Google%20Cloud-Badge%20Rush%202026%20Winner-1e3a8a?style=flat-square&amp;labelColor=0d1117&amp;logo=googlecloud&amp;logoColor=60a5fa" alt="Google Cloud Badge Rush 2026 Winner" />
+<img src="https://img.shields.io/badge/Anthropic-AI%20Fluency%20for%20Builders-7c2d12?style=flat-square&amp;labelColor=0d1117&amp;logo=anthropic&amp;logoColor=fdba74" alt="Anthropic AI Fluency for Builders" />
+<img src="https://img.shields.io/badge/AICTE--EduSkills-11%20Tracks%20%C2%B7%20Grade%20O%20(100%25)-334155?style=flat-square&amp;labelColor=0d1117" alt="AICTE-EduSkills 11 Tracks Grade O (100%)" />
+
+</div>
+
+---
+
+## Experience & Credentials
 
 - **Full Stack Engineer Intern &mdash; Online Vacations** *(Aug 2026 &ndash; Oct 2026, Navi Mumbai)* &middot; Built backend workflows and database integrations for a Hotel OTA Intelligence Suite and Payroll Management System.
 - **NVIDIA DLI Certified** &middot; *Generative AI with Diffusion Models* (`TTLgT1FWTCu57Ig0N80uGA`) &amp; *Getting Started with AI on Jetson Nano* (`iCP1KsekSOe021E-Vx9V5g`)
 - **Google Cloud &times; GeeksforGeeks Badge Rush 2026 Winner** &middot; Earned 5 Google Cloud Skill Badges
 - **Anthropic / Claude Academy** &middot; *AI Fluency for Builders*
 - **AICTE-EduSkills Virtual Internships (Cohorts 9&ndash;19)** &middot; Completed 11 tracks, achieving **Grade O (100%)** in *Generative AI, Deep Learning &amp; Language Models*
+
+---
 
 ---
 
