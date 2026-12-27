@@ -111,8 +111,8 @@
 ### GitHub Activity
 
 <div align="center">
-  <!-- <img height="155" src="https://your-stats-app.vercel.app/api?username=Mxyur05&show_icons=true&hide_rank=true&hide_border=false&bg_color=050a0e&border_color=1e293b&title_color=38bdf8&icon_color=38bdf8&text_color=cbd5e1&v=20261227" alt="Mxyur05 GitHub Stats" /> -->
-  <!-- <img height="155" src="https://your-stats-app.vercel.app/api/top-langs/?username=Mxyur05&layout=compact&langs_count=6&hide_border=false&bg_color=050a0e&border_color=1e293b&title_color=38bdf8&text_color=cbd5e1&v=20261227" alt="Mxyur05 Top Languages" /> -->
+  <img height="155" src="https://github-stats-extended.vercel.app/api?username=Mxyur05&show_icons=true&hide_rank=true&hide_border=false&bg_color=050a0e&border_color=1e293b&title_color=38bdf8&icon_color=38bdf8&text_color=cbd5e1&v=20261227" alt="Mxyur05 GitHub Stats" />
+  <img height="155" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Mxyur05&layout=compact&langs_count=6&hide_border=false&bg_color=050a0e&border_color=1e293b&title_color=38bdf8&text_color=cbd5e1&v=20261227" alt="Mxyur05 Top Languages" />
 </div>
 
 <div align="center">
