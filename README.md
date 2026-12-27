@@ -37,7 +37,7 @@
 | **[Agentic-study-orchestrator](https://github.com/Mxyur05/Agentic-study-orchestrator)** | Deterministic academic workspace featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer | Next.js 15, TypeScript, Zod |
 | **[Campaign Budget Agent](https://github.com/Mxyur05/campaign-budget-agent)** | Multi-provider AI agent and decoupled verification pipeline enforcing `as_of` / `settles_on` point-in-time gates, secondary metric caps, and deterministic reconciliation | Python, SQLite, `pytest` |
 
-<details>
+<details open>
 <summary><b>More Engineering Projects (5)</b></summary>
 
 | Project | What it does | Stack |
@@ -50,7 +50,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Architecture Spotlight: tokenguard-gateway (v0.5.0)</b></summary>
 
 ```mermaid
