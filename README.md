@@ -128,7 +128,7 @@ flowchart LR
 
 </div>
 
-<details>
+<details open>
 <summary><b>Credential details, dates & verification IDs</b></summary>
 
 - **Anthropic (Claude Academy):** Building with the Claude API (Dec 2026) · AI Fluency for Builders (Nov 2026)
