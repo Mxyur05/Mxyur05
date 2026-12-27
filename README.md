@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="./mxyur05-terminal.svg?v=20261227" alt="Mxyur05 &mdash; Mayur Bipin Mishra" width="100%" />
+  <img src="./mxyur05-terminal.svg?v=20261228" alt="Mxyur05 &mdash; Mayur Bipin Mishra" width="100%" />
 
   <br /><br />
 
@@ -151,7 +151,7 @@ flowchart LR
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=Mxyur05&hide_border=false&background=050A0E&border=1E293B&stroke=1E293B&ring=38BDF8&fire=38BDF8&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&v=20261227" alt="Mxyur05 GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=Mxyur05&hide_border=false&background=050A0E&border=1E293B&stroke=1E293B&ring=38BDF8&fire=38BDF8&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&v=20261228" alt="Mxyur05 GitHub Streak" />
 </div>
 
 ---
@@ -160,8 +160,8 @@ flowchart LR
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake-dark.svg?v=20261227" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake.svg?v=20261227" />
-    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake.svg?v=20261227" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake-dark.svg?v=20261228" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake.svg?v=20261228" />
+    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/Mxyur05/Mxyur05/output/github-contribution-grid-snake.svg?v=20261228" />
   </picture>
 </div>
