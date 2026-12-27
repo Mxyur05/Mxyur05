@@ -20,6 +20,13 @@
 
 ---
 
+### Experience
+
+* **Full Stack Engineer Intern — Online Vacations** *(Navi Mumbai · Aug 2026 – Oct 2026)*  
+  Built backend workflows and relational database integrations for the **Hotel OTA Intelligence Suite** and an internal **Payroll Management System**.
+
+---
+
 ### Selected Engineering Work
 
 | Project | What it does | Stack |
@@ -29,11 +36,39 @@
 | **[AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI-V1)** | Privacy-first bilingual document intelligence engine for page-cited Q&amp;A and summarization with hybrid retrieval | Python, Flask, PyMuPDF, EasyOCR, BM25 |
 | **[Agentic-study-orchestrator](https://github.com/Mxyur05/Agentic-study-orchestrator)** | Deterministic academic workspace featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer | Next.js 15, TypeScript, Zod |
 | **[Campaign Budget Agent](https://github.com/Mxyur05/campaign-budget-agent)** | Multi-provider AI agent and decoupled verification pipeline enforcing `as_of` / `settles_on` point-in-time gates, secondary metric caps, and deterministic reconciliation | Python, SQLite, `pytest` |
+
+<details>
+<summary><b>More Engineering Projects (5)</b></summary>
+
+| Project | What it does | Stack |
+| --- | --- | --- |
 | **[VetanStack](https://github.com/Mxyur05/VetanStack)** | Full-stack HR, IST-aware attendance, and automated payroll management platform with desktop-style UI and instant LAN mobile QR access | Python, Flask, MySQL / SQLite |
 | **[Hotel OTA Intelligence](https://github.com/Mxyur05/hotel-ota-intelligence-platform-showcase)** | Sanitized showcase for a rate-normalization and coupon-recommendation pipeline across OTA listings | Django, Selenium, Playwright |
 | **[AI on Jetson &mdash; Edge Vision](https://github.com/Mxyur05/AI-on-Jetson-Edge-Vision-PyTorch)** | Standalone computer vision pipeline for real-time image classification and 2D keypoint localization regression | PyTorch, ResNet-18, OpenCV |
 | **[GenAI Diffusion Models](https://github.com/Mxyur05/GenAI-Diffusion-Models-PyTorch)** | Conditional DDPM built from scratch with a U-Net noise predictor, sinusoidal timestep embeddings, and Classifier-Free Guidance | PyTorch, U-Net, CFG |
 | **[Nova: Clothing Store](https://github.com/Mxyur05/Nova-Clothing-Store)** | E-commerce showcase with inline SVG product rendering, atomic stock validation (`4/product` cap), simulated `HTTP 503` COD fallback, and self-service cancellations | Python, Flask, SQLite |
+
+</details>
+
+<details>
+<summary><b>Architecture Spotlight: tokenguard-gateway (v0.5.0)</b></summary>
+
+```mermaid
+flowchart LR
+    C["OpenAI-Compatible Client"] --> K["Virtual API Key Auth"]
+    K --> R["Redis Lua Token Bucket<br/>Reserve & Refund TPM"]
+    R --> F{"Cooldown Failover"}
+    F -->|Primary| G["Groq"]
+    F -->|Fallback 1| M["Gemini"]
+    F -->|Local Fallback| O["Ollama"]
+    G --> T["OpenTelemetry<br/>Privacy-Safe GenAI Spans"]
+    M --> T
+    O --> T
+```
+
+*39/39 `pytest` checks passing · FastAPI · Pydantic v2 · Redis Lua · OTel*
+
+</details>
 
 ---
 
@@ -93,9 +128,8 @@
 
 </div>
 
----
-
-## Experience & Credentials
+<details>
+<summary><b>Credential details, dates & verification IDs</b></summary>
 
 - **Anthropic (Claude Academy):** Building with the Claude API (Dec 2026) · AI Fluency for Builders (Nov 2026)
 - **NVIDIA DLI:** Generative AI with Diffusion Models (`TTLgT1FWTCu57Ig0N80uGA`) · Getting Started with AI on Jetson Nano (`iCP1KsekSOe021E-Vx9V5g`)
@@ -103,7 +137,8 @@
 - **AWS Academy:** [Cloud Foundations – Training Badge](https://www.credly.com/go/DKLY3CCr) (20 hrs, Mar 2026)
 - **Competitions:** HackerRank Orchestrate Dec '26 ([Campaign Budget Allocation Agent](https://github.com/Mxyur05/campaign-budget-agent)) · Gemini for Bharat Challenge (AI Career Saathi)
 - **AI/ML Programs:** AICTE–EduSkills Virtual Internships (GenAI, DL & LLMs, Grade O) · Honeywell Future Skills Edge AI (80 hrs)
-- **GitHub Achievements:** Pull Shark · YOLO · Quickdraw
+
+</details>
 
 
 ---
