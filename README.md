@@ -71,7 +71,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details open>
 <summary><b>Architecture Spotlight: denselex-rag-pipeline (v0.2.0)</b></summary>
 
 ```mermaid
