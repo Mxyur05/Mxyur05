@@ -71,6 +71,26 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><b>Architecture Spotlight: denselex-rag-pipeline (v0.2.0)</b></summary>
+
+```mermaid
+flowchart LR
+    A[TXT / MD / PDF] --> B[Chunker]
+    B --> C[Qdrant Dense]
+    B --> D[BM25 Lexical]
+    C --> E[RRF Fusion]
+    D --> E
+    E --> F[Reranker]
+    F --> G{Score?}
+    G -->|Low| R[Refusal]
+    G -->|OK| H[Cited Answer]
+```
+
+*Demo video & benchmarks: [denselex-rag-pipeline](https://github.com/Mxyur05/denselex-rag-pipeline) · `100%` Page Hit@1 (`10.17 ms`) · `16/16 pytest` · Docker + CI*
+
+</details>
+
 ---
 
 ### Core Stack
@@ -84,7 +104,7 @@ flowchart LR
 | Area | Technologies |
 | --- | --- |
 | **Languages** | Python, TypeScript, JavaScript, SQL |
-| **AI, ML &amp; Vision** | PyTorch, OpenCV, EasyOCR, PyMuPDF, Tesseract, BM25, Ollama, Zod, Anthropic SDK v2, MCP v2, Hybrid RAG (RRF), LLM Evaluation &amp; Guardrails |
+| **AI, ML &amp; Vision** | PyTorch, OpenCV, EasyOCR, PyMuPDF, Tesseract, BM25, FastEmbed, Ollama, Zod, Anthropic SDK v2, MCP v2, Hybrid RAG (RRF), LLM Evaluation &amp; Guardrails |
 | **Backend &amp; Web** | FastAPI, Pydantic v2, Flask, Django, Next.js 15, Waitress, REST APIs, Tailwind CSS, HTML5 / CSS3 |
 | **Data, Infra &amp; Testing** | PostgreSQL, MySQL, SQLite, Redis, Qdrant, Docker, OpenTelemetry, Git, GitHub, GitHub Actions, Ruff, `pytest` |
 
