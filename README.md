@@ -33,6 +33,7 @@
 | --- | --- | --- |
 | **[tokenguard-gateway](https://github.com/Mxyur05/tokenguard-gateway)** `v0.5.0` | OpenAI-compatible LLM gateway with virtual API keys, reserve-and-refund TPM token buckets, cooldown failover (`Groq` &rarr; `Gemini` &rarr; `Ollama`), and privacy-safe OpenTelemetry GenAI spans (`39/39 pytest` passing) | FastAPI, Pydantic v2, Redis Lua, OTel |
 | **[applied-llm-systems](https://github.com/Mxyur05/applied-llm-systems)** `v0.1.0` | Modular Python LLM primitives — eval harness, bounded tool loops, adaptive thinking, BM25 + RRF hybrid RAG, multimodal caching, and sandboxed MCP v2 server (`23/23 pytest` passing offline, CI green) | Python, Anthropic SDK v2, Pydantic v2, MCP v2, `pytest` |
+| **[denselex-rag-pipeline](https://github.com/Mxyur05/denselex-rag-pipeline)** `v0.1.0` | Hybrid search RAG service combining Qdrant dense vectors, BM25, RRF, coverage-gated reranking, verified `[N]` citations, and out-of-scope refusal guardrails (`15/15 pytest` passing, CI green, Docker Compose) | FastAPI, Qdrant, BM25, Pydantic v2, Docker |
 | **[AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI-V1)** | Privacy-first bilingual document intelligence engine for page-cited Q&amp;A and summarization with hybrid retrieval | Python, Flask, PyMuPDF, EasyOCR, BM25 |
 | **[Agentic-study-orchestrator](https://github.com/Mxyur05/Agentic-study-orchestrator)** | Deterministic academic workspace featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer | Next.js 15, TypeScript, Zod |
 | **[Campaign Budget Agent](https://github.com/Mxyur05/campaign-budget-agent)** | Multi-provider AI agent and decoupled verification pipeline enforcing `as_of` / `settles_on` point-in-time gates, secondary metric caps, and deterministic reconciliation | Python, SQLite, `pytest` |
@@ -85,7 +86,7 @@ flowchart LR
 | **Languages** | Python, TypeScript, JavaScript, SQL |
 | **AI, ML &amp; Vision** | PyTorch, OpenCV, EasyOCR, PyMuPDF, Tesseract, BM25, Ollama, Zod, Anthropic SDK v2, MCP v2, Hybrid RAG (RRF), LLM Evaluation &amp; Guardrails |
 | **Backend &amp; Web** | FastAPI, Pydantic v2, Flask, Django, Next.js 15, Waitress, REST APIs, Tailwind CSS, HTML5 / CSS3 |
-| **Data, Infra &amp; Testing** | PostgreSQL, MySQL, SQLite, Redis, OpenTelemetry, Git, GitHub, GitHub Actions, `pytest` |
+| **Data, Infra &amp; Testing** | PostgreSQL, MySQL, SQLite, Redis, Qdrant, Docker, OpenTelemetry, Git, GitHub, GitHub Actions, Ruff, `pytest` |
 
 ---
 
