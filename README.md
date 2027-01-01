@@ -97,6 +97,8 @@ flowchart LR
 
 5-chamber heritage workspace (`Lipi Shala` · `Pathan Kaksh` · `Pravesh` · `Granthagriha` · `Vidya Sabha`) · English, Hindi, Marathi & Sanskrit · OCR, translation, listen-aloud audio, Folio-cited Q&A & `Surya-Mandapa` dual theme
 
+*Click play and unmute (🔊) for the 1080p walkthrough with audio.*
+
 https://github.com/user-attachments/assets/7cd64bdc-df8a-4a64-a886-3ee147ded299
 
 ---
