@@ -93,6 +93,12 @@ flowchart LR
 
 ---
 
+### Product Spotlight: AksharBodh AI (v0.1.0)
+
+5-chamber heritage workspace (`Lipi Shala` · `Pathan Kaksh` · `Pravesh` · `Granthagriha` · `Vidya Sabha`) · English, Hindi, Marathi & Sanskrit · OCR, translation, listen-aloud audio, Folio-cited Q&A & `Surya-Mandapa` dual theme
+
+---
+
 ### Core Stack
 
 <div align="center">
