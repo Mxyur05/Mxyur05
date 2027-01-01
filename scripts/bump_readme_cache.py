@@ -1,14 +1,14 @@
-"""Refresh ?v=YYYYMMDD (IST) cache-busters on dynamic README SVGs."""
+"""Refresh ?v=YYYYMMDDHHMM (IST) cache-busters on dynamic README SVGs."""
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 
 IST = timezone(timedelta(hours=5, minutes=30))
-STAMP = datetime.now(IST).strftime("%Y%m%d")
+STAMP = datetime.now(IST).strftime("%Y%m%d%H%M")
 
 PATTERN = re.compile(
-    r'((?:https?://(?:github-readme-stats|github-readme-streak-stats|streak-stats|github-profile-trophy)[^"\'\s)#]+)'
+    r'((?:https?://(?:github-readme-stats|github-stats-extended|github-readme-streak-stats|streak-stats|github-profile-trophy)[^"\'\s)#]+)'
     r'|(?:(?:\./|https?://raw\.githubusercontent\.com/Mxyur05/Mxyur05/[^/"\'\s)#]+/)?(?:mxyur05-terminal|github-contribution-grid-snake(?:-dark)?)\.svg(?:\?[^"\'\s)#]*)?))'
     r'(#[^"\'\s)]*)?'
 )
