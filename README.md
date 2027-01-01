@@ -101,11 +101,6 @@ https://github.com/user-attachments/assets/7cd64bdc-df8a-4a64-a886-3ee147ded299
 
 ---
 
-
-Uploading AksharBodh_AI_github_1080p.mp4…
-
-
-
 ### Core Stack
 
 <div align="center">
