@@ -99,7 +99,7 @@ flowchart LR
 
 *Showcase: [AksharBodh-AI-V1](https://github.com/Mxyur05/AksharBodh-AI-V1) · [Live Demo](https://aksharbodh-ai.vercel.app/) · Click play and unmute (🔊) for the 1080p walkthrough with audio.*
 
-https://github.com/user-attachments/assets/7cd64bdc-df8a-4a64-a886-3ee147ded299
+https://github.com/user-attachments/assets/f05eed43-8c21-461d-bb37-5d002462944c
 
 ---
 
