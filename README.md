@@ -34,7 +34,7 @@
 | **[tokenguard-gateway](https://github.com/Mxyur05/tokenguard-gateway)** `v0.5.0` | OpenAI-compatible LLM gateway with virtual API keys, reserve-and-refund TPM token buckets, cooldown failover (`Groq` &rarr; `Gemini` &rarr; `Ollama`), and privacy-safe OpenTelemetry GenAI spans (`39/39 pytest` passing) | FastAPI, Pydantic v2, Redis Lua, OTel |
 | **[applied-llm-systems](https://github.com/Mxyur05/applied-llm-systems)** `v0.1.0` | Modular Python LLM primitives — eval harness, bounded tool loops, adaptive thinking, BM25 + RRF hybrid RAG, multimodal caching, and sandboxed MCP v2 server (`23/23 pytest` passing offline, CI green) | Python, Anthropic SDK v2, Pydantic v2, MCP v2, `pytest` |
 | [denselex-rag-pipeline](https://github.com/Mxyur05/denselex-rag-pipeline) `v0.2.0` | Hybrid search RAG service (Qdrant + BM25 + RRF + FastEmbed/lexical reranking) with verified `[N]` citations, refusal guardrails, Ragas evals, and multi-page PDF benchmarks (`100%` Page Hit@1 with BGE hybrid RRF, `16/16 pytest` passing) | FastAPI, Qdrant, BM25, FastEmbed, Ragas, Docker |
-| [AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI-V1) | Privacy-first multilingual document intelligence workspace (`EN · HI · MR · SA`) with OCR, translation, listen-aloud audio, and Folio-cited Q&A — [Live Demo](https://aksharbodh-ai.vercel.app/) · [Watch Demo](#product-spotlight-aksharbodh-ai-v100) *(cold starts possible)* | React, Vite, Tailwind CSS, Python REST API |
+| [AksharBodh AI](https://github.com/Mxyur05/AksharBodh-AI-V1) | Privacy-first multilingual document intelligence workspace (`EN · HI · MR · SA`) with OCR, translation, listen-aloud audio, and Folio-cited Q&A — [Live Demo](https://aksharbodh-ai.vercel.app/?ref=github) · [Watch Demo](#product-spotlight-aksharbodh-ai-v100) *(cold starts possible)* | React, Vite, Tailwind CSS, Python REST API |
 | **[Agentic-study-orchestrator](https://github.com/Mxyur05/Agentic-study-orchestrator)** | Deterministic academic workspace featuring schema-validated tools, specialist routing, short-TTL caching, and a per-turn execution trace drawer | Next.js 15, TypeScript, Zod |
 | **[Campaign Budget Agent](https://github.com/Mxyur05/campaign-budget-agent)** | Multi-provider AI agent and decoupled verification pipeline enforcing `as_of` / `settles_on` point-in-time gates, secondary metric caps, and deterministic reconciliation | Python, SQLite, `pytest` |
 
@@ -97,7 +97,7 @@ flowchart LR
 
 5-chamber heritage workspace (`Pravesh` · `Granthagriha` · `Pathan Kaksh` · `Vidya Sabha` · `Lipi Shala`) · English, Hindi, Marathi & Sanskrit · OCR, translation, listen-aloud audio, Folio-cited Q&A & `Surya-Mandapa` dual theme
 
-*Showcase: [AksharBodh-AI-V1](https://github.com/Mxyur05/AksharBodh-AI-V1) · [Live Demo](https://aksharbodh-ai.vercel.app/) · Click play and unmute (🔊) for the 1080p walkthrough with audio.*
+*Showcase: [AksharBodh-AI-V1](https://github.com/Mxyur05/AksharBodh-AI-V1) · [Live Demo](https://aksharbodh-ai.vercel.app/?ref=github) · Click play and unmute (🔊) for the 1080p walkthrough with audio.*
 
 https://github.com/user-attachments/assets/f05eed43-8c21-461d-bb37-5d002462944c
 
