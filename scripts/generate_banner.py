@@ -1,4 +1,4 @@
-"""Generate a monochrome specimen telemetry SVG for Mxyur05's GitHub README."""
+"""Generate an animated monochrome specimen telemetry SVG for Mxyur05's GitHub README."""
 
 from datetime import date, datetime, timedelta, timezone
 import html
@@ -137,7 +137,6 @@ def build_svg(user: dict) -> str:
             if p > 0:
                 entropy -= p * math.log2(p)
 
-    # Top 4 + Other (or up to 5 directly)
     if len(sorted_langs) > 5:
         top_langs = sorted_langs[:4]
         other_size = sum(v for _, v in sorted_langs[4:])
@@ -178,7 +177,6 @@ def build_svg(user: dict) -> str:
         curr_streak += 1
         idx -= 1
 
-    # Longest streak within 365-day window
     max_streak = 0
     run = 0
     for d in last_365:
@@ -189,7 +187,7 @@ def build_svg(user: dict) -> str:
         else:
             run = 0
 
-    # 52-week terrain
+    # --- 52-Week Commit Terrain ---
     weeks_52 = week_totals[-52:]
     if len(weeks_52) < 52:
         weeks_52 = [0] * (52 - len(weeks_52)) + weeks_52
@@ -211,24 +209,29 @@ def build_svg(user: dict) -> str:
         y = ty_base - (val / wk_scale) * th
         terrain_pts.append((x, y))
         if val > 0:
+            is_peak = (i == peak_wk_idx)
+            s_col = "#f0f6fc" if is_peak else "#f0f6fc"
+            s_op = "0.75" if is_peak else "0.26"
+            s_dash = ' stroke-dasharray="2,2"' if is_peak else ""
+            s_w = "1.5" if is_peak else "1.35"
             terrain_stems.append(
                 f'<line x1="{x:.2f}" y1="{ty_base:.2f}" x2="{x:.2f}" y2="{y:.2f}" '
-                f'stroke="#30363d" stroke-width="2" />'
+                f'stroke="{s_col}" stroke-opacity="{s_op}" stroke-width="{s_w}" stroke-linecap="round"{s_dash} />'
             )
 
     line_d = smooth_open_path(terrain_pts, ty_top, ty_base)
     area_d = f"{line_d} L {tx1:.2f} {ty_base:.2f} L {tx0:.2f} {ty_base:.2f} Z"
     pk_x, pk_y = terrain_pts[peak_wk_idx]
     if pk_x > 430:
-        pk_anchor, pk_lx = "end", pk_x - 8
+        pk_anchor, pk_lx = "end", pk_x - 10
     elif pk_x < 90:
-        pk_anchor, pk_lx = "start", pk_x + 8
+        pk_anchor, pk_lx = "start", pk_x + 10
     else:
         pk_anchor, pk_lx = "middle", pk_x
     pk_ly = max(254.0, pk_y - 10.0)
 
     # --- Codebase Spectrum ---
-    bar_colors = ["#f0f6fc", "#b1bac4", "#6e7681", "#484f58", "#30363d"]
+    bar_colors = ["#f0f6fc", "#b4b4be", "#7a7a86", "#52525b", "#323238"]
     bx0, by0, bw, bh, gap = 36.0, 430.0, 456.0, 10.0, 2.5
     spectrum_rects = []
     legend_items = []
@@ -242,7 +245,7 @@ def build_svg(user: dict) -> str:
                 seg_w = max(0.0, bx0 + bw - cur_x)
             col = bar_colors[i % len(bar_colors)]
             spectrum_rects.append(
-                f'<rect x="{cur_x:.2f}" y="{by0:.2f}" width="{seg_w:.2f}" height="{bh:.2f}" fill="{col}" />'
+                f'<rect x="{cur_x:.2f}" y="{by0:.2f}" width="{seg_w:.2f}" height="{bh:.2f}" rx="1.5" fill="{col}" />'
             )
             cur_x += seg_w + gap
 
@@ -253,27 +256,58 @@ def build_svg(user: dict) -> str:
             ly = 462.0 + row_idx * 20.0
             esc_name = html.escape(name)
             legend_items.append(
-                f'<rect x="{lx:.1f}" y="{ly - 7.5:.1f}" width="7" height="7" fill="{col}" />'
-                f'<text x="{lx + 13:.1f}" y="{ly:.1f}" class="mono" font-size="10.5" fill="#c9d1d9">{esc_name}</text>'
-                f'<text x="{rx:.1f}" y="{ly:.1f}" class="mono" font-size="10.5" fill="#8b949e" text-anchor="end">{frac * 100:.1f}%</text>'
+                f'<rect x="{lx:.1f}" y="{ly - 7.5:.1f}" width="7.5" height="7.5" rx="1.2" fill="{col}" />'
+                f'<text x="{lx + 13.5:.1f}" y="{ly:.1f}" class="mono" font-size="10.2" fill="#d4d4d8">{esc_name}</text>'
+                f'<text x="{rx:.1f}" y="{ly:.1f}" class="mono" font-size="10.2" fill="#9ca3af" text-anchor="end">{frac * 100:.1f}%</text>'
             )
     else:
         spectrum_rects.append(
-            f'<rect x="{bx0:.2f}" y="{by0:.2f}" width="{bw:.2f}" height="{bh:.2f}" fill="#21262d" />'
+            f'<rect x="{bx0:.2f}" y="{by0:.2f}" width="{bw:.2f}" height="{bh:.2f}" rx="1.5" fill="#21262d" />'
         )
         legend_items.append(
-            f'<text x="{bx0:.1f}" y="464" class="mono" font-size="10.5" fill="#8b949e">No public language data</text>'
+            f'<text x="{bx0:.1f}" y="464" class="mono" font-size="10.2" fill="#9ca3af">No public language data</text>'
         )
 
     # --- 365-Day Polar Chronograph ---
-    cx, cy = 726.0, 338.0
+    cx, cy = 726.0, 336.0
+    r_inner = 44.0
     r_base = 82.0
-    r_outer = 132.0
+    r_outer = 130.0
     year_counts = [0] * days_in_year
     for d in last_365:
         slot = min(days_in_year - 1, d["date"].timetuple().tm_yday - 1)
         year_counts[slot] = max(year_counts[slot], d["count"])
 
+    # Outer 72 chronograph clock ticks
+    clock_ticks = []
+    for t_deg in range(0, 360, 5):
+        ang_t = -math.pi / 2.0 + math.radians(t_deg)
+        is_major = (t_deg % 30 == 0)
+        t_len = 5.0 if is_major else 2.2
+        t_op = 0.45 if is_major else 0.20
+        tx1 = cx + (r_outer - t_len) * math.cos(ang_t)
+        ty1 = cy + (r_outer - t_len) * math.sin(ang_t)
+        tx2 = cx + r_outer * math.cos(ang_t)
+        ty2 = cy + r_outer * math.sin(ang_t)
+        clock_ticks.append(
+            f'<line x1="{tx1:.2f}" y1="{ty1:.2f}" x2="{tx2:.2f}" y2="{ty2:.2f}" '
+            f'stroke="#f0f6fc" stroke-opacity="{t_op}" stroke-width="0.85" />'
+        )
+
+    # Subtle baseline ticks around r_base
+    inner_ticks = []
+    for t_deg in range(0, 360, 4):
+        ang_t = -math.pi / 2.0 + math.radians(t_deg)
+        tx1 = cx + (r_base - 2.6) * math.cos(ang_t)
+        ty1 = cy + (r_base - 2.6) * math.sin(ang_t)
+        tx2 = cx + r_base * math.cos(ang_t)
+        ty2 = cy + r_base * math.sin(ang_t)
+        inner_ticks.append(
+            f'<line x1="{tx1:.2f}" y1="{ty1:.2f}" x2="{tx2:.2f}" y2="{ty2:.2f}" '
+            f'stroke="#71717a" stroke-opacity="0.32" stroke-width="0.8" />'
+        )
+
+    # Contribution spikes
     polar_spikes = []
     max_day_safe = max(1, max_day)
     for d in last_365:
@@ -283,7 +317,7 @@ def build_svg(user: dict) -> str:
         yday = d["date"].timetuple().tm_yday - 1
         ang = -math.pi / 2.0 + (yday / days_in_year) * 2.0 * math.pi
         norm = (cnt / max_day_safe) ** 0.65
-        r2 = r_base + 3.0 + norm * 43.0
+        r2 = r_base + 3.0 + norm * 41.0
         x1 = cx + r_base * math.cos(ang)
         y1 = cy + r_base * math.sin(ang)
         x2 = cx + r2 * math.cos(ang)
@@ -291,7 +325,7 @@ def build_svg(user: dict) -> str:
         if norm > 0.65:
             scol = "#f0f6fc"
         elif norm > 0.30:
-            scol = "#b1bac4"
+            scol = "#b4b4be"
         else:
             scol = "#6e7681"
         polar_spikes.append(
@@ -320,26 +354,52 @@ def build_svg(user: dict) -> str:
     contour_pts = []
     for k, val in enumerate(smooth_vals):
         ang = -math.pi / 2.0 + (k / n_samples) * 2.0 * math.pi
-        rad = 46.0 + ((val / max_smooth) * 31.0 if max_smooth > 0 else 2.0)
+        rad = r_inner + 3.0 + ((val / max_smooth) * 30.0 if max_smooth > 0 else 2.0)
         contour_pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
     contour_d = smooth_closed_path(contour_pts)
 
-    # Peak day indicator line + dot
+    # Rotating chronograph radar sweep arm + trailing fade lines
+    sweep_lines = []
+    for offset_deg, op in ((0, 0.30), (3, 0.14), (6, 0.08), (9, 0.04)):
+        a = -math.pi / 2.0 - math.radians(offset_deg)
+        sx1 = cx + (r_inner + 1.0) * math.cos(a)
+        sy1 = cy + (r_inner + 1.0) * math.sin(a)
+        sx2 = cx + r_outer * math.cos(a)
+        sy2 = cy + r_outer * math.sin(a)
+        sw = 1.1 if offset_deg == 0 else 0.9
+        sweep_lines.append(
+            f'<line x1="{sx1:.2f}" y1="{sy1:.2f}" x2="{sx2:.2f}" y2="{sy2:.2f}" '
+            f'stroke="#f0f6fc" stroke-opacity="{op}" stroke-width="{sw}" />'
+        )
+    sweep_group = (
+        '<g>'
+        f'{"".join(sweep_lines)}'
+        f'<circle cx="{cx:.1f}" cy="{cy - r_outer:.1f}" r="2.0" fill="#f0f6fc" fill-opacity="0.85" />'
+        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx:.1f} {cy:.1f}" '
+        f'to="360 {cx:.1f} {cy:.1f}" dur="24s" repeatCount="indefinite" />'
+        '</g>'
+    )
+
+    # Peak day indicator line + pulsing dot
     peak_marker = ""
     if max_day > 0:
         pyday = max_day_entry["date"].timetuple().tm_yday - 1
         pang = -math.pi / 2.0 + (pyday / days_in_year) * 2.0 * math.pi
-        px1 = cx + 48.0 * math.cos(pang)
-        py1 = cy + 48.0 * math.sin(pang)
+        px1 = cx + (r_inner + 2.0) * math.cos(pang)
+        py1 = cy + (r_inner + 2.0) * math.sin(pang)
         px2 = cx + r_outer * math.cos(pang)
         py2 = cy + r_outer * math.sin(pang)
         peak_marker = (
             f'<line x1="{px1:.2f}" y1="{py1:.2f}" x2="{px2:.2f}" y2="{py2:.2f}" '
             f'stroke="#6e7681" stroke-width="0.8" stroke-dasharray="2,3" />'
             f'<circle cx="{px2:.2f}" cy="{py2:.2f}" r="2.8" fill="#f0f6fc" stroke="#0d1117" stroke-width="1" />'
+            f'<circle cx="{px2:.2f}" cy="{py2:.2f}" r="2.8" fill="none" stroke="#f0f6fc" stroke-width="0.9">'
+            f'<animate attributeName="r" values="2.8;8.5" dur="3.0s" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.65;0" dur="3.0s" repeatCount="indefinite" />'
+            f'</circle>'
         )
 
-    # Month labels + tick marks around outer ring
+    # Month labels around outer ring
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
     month_svg = []
     for m_idx, m_label in enumerate(months):
@@ -349,19 +409,11 @@ def build_svg(user: dict) -> str:
             if m_idx == 11
             else date(today_ist.year, m_idx + 2, 1).timetuple().tm_yday - 1
         )
-        ang_tick = -math.pi / 2.0 + (d_start / days_in_year) * 2.0 * math.pi
-        tx_a = cx + (r_outer - 2.0) * math.cos(ang_tick)
-        ty_a = cy + (r_outer - 2.0) * math.sin(ang_tick)
-        tx_b = cx + (r_outer + 3.0) * math.cos(ang_tick)
-        ty_b = cy + (r_outer + 3.0) * math.sin(ang_tick)
-        month_svg.append(
-            f'<line x1="{tx_a:.2f}" y1="{ty_a:.2f}" x2="{tx_b:.2f}" y2="{ty_b:.2f}" stroke="#484f58" stroke-width="0.9" />'
-        )
         ang_mid = -math.pi / 2.0 + (((d_start + d_next) / 2.0) / days_in_year) * 2.0 * math.pi
-        mx = cx + (r_outer + 16.0) * math.cos(ang_mid)
-        my = cy + (r_outer + 16.0) * math.sin(ang_mid) + 3.0
+        mx = cx + (r_outer + 15.0) * math.cos(ang_mid)
+        my = cy + (r_outer + 15.0) * math.sin(ang_mid) + 3.0
         month_svg.append(
-            f'<text x="{mx:.2f}" y="{my:.2f}" class="mono" font-size="8.5" fill="#6e7681" text-anchor="middle">{m_label}</text>'
+            f'<text x="{mx:.2f}" y="{my:.2f}" class="mono" font-size="8.5" fill="#71717a" text-anchor="middle">{m_label}</text>'
         )
 
     esc_login = html.escape(LOGIN.upper())
@@ -376,7 +428,7 @@ def build_svg(user: dict) -> str:
       .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
     </style>
     <linearGradient id="terrainGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0f6fc" stop-opacity="0.14" />
+      <stop offset="0%" stop-color="#f0f6fc" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#f0f6fc" stop-opacity="0.0" />
     </linearGradient>
   </defs>
@@ -385,82 +437,106 @@ def build_svg(user: dict) -> str:
   <rect width="960" height="540" fill="#0d1117" />
 
   <!-- Corner registration ticks -->
-  <path d="M 10 24 L 10 10 L 24 10" fill="none" stroke="#484f58" stroke-width="1" />
-  <path d="M 936 10 L 950 10 L 950 24" fill="none" stroke="#484f58" stroke-width="1" />
-  <path d="M 10 516 L 10 530 L 24 530" fill="none" stroke="#484f58" stroke-width="1" />
-  <path d="M 936 530 L 950 530 L 950 516" fill="none" stroke="#484f58" stroke-width="1" />
+  <path d="M 10 24 L 10 10 L 24 10" fill="none" stroke="#71717a" stroke-opacity="0.5" stroke-width="1" />
+  <path d="M 936 10 L 950 10 L 950 24" fill="none" stroke="#71717a" stroke-opacity="0.5" stroke-width="1" />
+  <path d="M 10 516 L 10 530 L 24 530" fill="none" stroke="#71717a" stroke-opacity="0.5" stroke-width="1" />
+  <path d="M 936 530 L 950 530 L 950 516" fill="none" stroke="#71717a" stroke-opacity="0.5" stroke-width="1" />
 
   <!-- Header -->
-  <text x="36" y="40" class="mono" font-size="10.5" letter-spacing="2" fill="#8b949e">SPECIMEN // {esc_login}</text>
-  <text x="924" y="40" class="mono" font-size="10.5" letter-spacing="1.6" fill="#8b949e" text-anchor="end">{esc_meta_r}</text>
+  <text x="36" y="40" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.8" fill="#9ca3af">SPECIMEN // {esc_login}</text>
+  <text x="924" y="40" class="mono" font-size="10.5" letter-spacing="1.5" fill="#9ca3af" text-anchor="end">{esc_meta_r}</text>
   <text x="36" y="92" class="sans" font-size="46" font-weight="800" letter-spacing="2.5" fill="#f0f6fc">{esc_name}</text>
-  <circle cx="42" cy="115" r="5.5" fill="none" stroke="#30363d" stroke-width="1" />
-  <circle cx="42" cy="115" r="3" fill="#f0f6fc" />
-  <text x="55" y="119" class="mono" font-size="10.5" letter-spacing="2" fill="#c9d1d9">{esc_role}</text>
 
+  <!-- Pulsing live status beacon -->
+  <circle cx="42" cy="115" r="3" fill="#f0f6fc" />
+  <circle cx="42" cy="115" r="3" fill="none" stroke="#f0f6fc" stroke-width="1">
+    <animate attributeName="r" values="3;9.5" dur="2.4s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite" />
+  </circle>
+  <text x="56" y="119" class="mono" font-size="10.5" letter-spacing="1.8" fill="#d4d4d8">{esc_role}</text>
+
+  <!-- Main horizontal & column dividers -->
   <line x1="36" y1="142" x2="924" y2="142" stroke="#21262d" stroke-width="1" />
+  <line x1="510" y1="156" x2="510" y2="508" stroke="#21262d" stroke-width="1" />
 
   <!-- KPI Row -->
-  <text x="36" y="170" class="mono" font-size="9.5" letter-spacing="1.3" fill="#8b949e">REPOS</text>
-  <text x="36" y="198" class="sans" font-size="22" font-weight="700" fill="#f0f6fc">{repo_count}</text>
+  <text x="36" y="170" class="mono" font-size="9" letter-spacing="1.3" fill="#9ca3af">REPOS</text>
+  <text x="36" y="198" class="sans" font-size="21" font-weight="700" fill="#f0f6fc">{repo_count}</text>
+  <line x1="128" y1="158" x2="128" y2="202" stroke="#21262d" stroke-width="1" />
 
-  <text x="148" y="170" class="mono" font-size="9.5" letter-spacing="1.3" fill="#8b949e">CONTRIBS \u00b7 1Y</text>
-  <text x="148" y="198" class="sans" font-size="22" font-weight="700" fill="#f0f6fc">{total_365}</text>
+  <text x="144" y="170" class="mono" font-size="9" letter-spacing="1.3" fill="#9ca3af">CONTRIBS \u00b7 1Y</text>
+  <text x="144" y="198" class="sans" font-size="21" font-weight="700" fill="#f0f6fc">{total_365}</text>
+  <line x1="256" y1="158" x2="256" y2="202" stroke="#21262d" stroke-width="1" />
 
-  <text x="272" y="170" class="mono" font-size="9.5" letter-spacing="1.3" fill="#8b949e">STREAK / MAX</text>
-  <text x="272" y="198" class="sans" font-size="22" font-weight="700" fill="#f0f6fc">{curr_streak}d / {max_streak}d</text>
+  <text x="272" y="170" class="mono" font-size="9" letter-spacing="1.3" fill="#9ca3af">STREAK / MAX</text>
+  <text x="272" y="198" class="sans" font-size="20" font-weight="700" fill="#f0f6fc">{curr_streak}d / {max_streak}d</text>
+  <line x1="394" y1="158" x2="394" y2="202" stroke="#21262d" stroke-width="1" />
 
-  <text x="404" y="170" class="mono" font-size="9.5" letter-spacing="1.3" fill="#8b949e">STARS / FLW</text>
-  <text x="404" y="198" class="sans" font-size="22" font-weight="700" fill="#f0f6fc">{total_stars} / {followers}</text>
+  <text x="410" y="170" class="mono" font-size="9" letter-spacing="1.3" fill="#9ca3af">STARS / FLW</text>
+  <text x="410" y="198" class="sans" font-size="21" font-weight="700" fill="#f0f6fc">{total_stars} / {followers}</text>
 
   <line x1="36" y1="216" x2="492" y2="216" stroke="#21262d" stroke-width="1" />
 
   <!-- 01 // 52-Week Commit Terrain -->
-  <text x="36" y="238" class="mono" font-size="9.5" letter-spacing="1.4" fill="#c9d1d9">01 // 52-WEEK COMMIT TERRAIN</text>
-  <text x="492" y="238" class="mono" font-size="9" letter-spacing="1" fill="#8b949e" text-anchor="end">PEAK {peak_wk}/WK \u00b7 {terrain_total} TOTAL</text>
+  <text x="36" y="238" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#9ca3af">01 // 52-WEEK COMMIT TERRAIN</text>
+  <text x="492" y="238" class="mono" font-size="9" letter-spacing="1" fill="#9ca3af" text-anchor="end">PEAK {peak_wk}/WK \u00b7 {terrain_total} TOTAL</text>
 
-  <line x1="36" y1="264" x2="492" y2="264" stroke="#161b22" stroke-width="1" />
-  <line x1="36" y1="313" x2="492" y2="313" stroke="#161b22" stroke-width="1" />
+  <line x1="36" y1="264" x2="492" y2="264" stroke="#21262d" stroke-width="1" stroke-dasharray="2,4" />
+  <line x1="36" y1="296.7" x2="492" y2="296.7" stroke="#21262d" stroke-width="1" stroke-dasharray="2,4" />
+  <line x1="36" y1="329.3" x2="492" y2="329.3" stroke="#21262d" stroke-width="1" stroke-dasharray="2,4" />
   {''.join(terrain_stems)}
   <path d="{area_d}" fill="url(#terrainGrad)" />
-  <path d="{line_d}" fill="none" stroke="#f0f6fc" stroke-width="1.6" />
+  <path d="{line_d}" fill="none" stroke="#f0f6fc" stroke-width="1.65" stroke-linejoin="round" />
   <line x1="36" y1="362" x2="492" y2="362" stroke="#30363d" stroke-width="1" />
-  <circle cx="{pk_x:.2f}" cy="{pk_y:.2f}" r="6" fill="#0d1117" stroke="#6e7681" stroke-width="0.9" />
-  <circle cx="{pk_x:.2f}" cy="{pk_y:.2f}" r="2.8" fill="#f0f6fc" />
-  <text x="{pk_lx:.2f}" y="{pk_ly:.2f}" class="mono" font-size="9" fill="#c9d1d9" text-anchor="{pk_anchor}">PK {peak_wk}</text>
 
-  <text x="36" y="378" class="mono" font-size="8.5" fill="#6e7681">-52W</text>
-  <text x="150" y="378" class="mono" font-size="8.5" fill="#6e7681" text-anchor="middle">-39W</text>
-  <text x="264" y="378" class="mono" font-size="8.5" fill="#6e7681" text-anchor="middle">-26W</text>
-  <text x="378" y="378" class="mono" font-size="8.5" fill="#6e7681" text-anchor="middle">-13W</text>
-  <text x="492" y="378" class="mono" font-size="8.5" fill="#8b949e" text-anchor="end">NOW</text>
+  <!-- Animated PK beacon -->
+  <circle cx="{pk_x:.2f}" cy="{pk_y:.2f}" r="2.8" fill="#f0f6fc" />
+  <circle cx="{pk_x:.2f}" cy="{pk_y:.2f}" r="2.8" fill="none" stroke="#f0f6fc" stroke-width="0.9">
+    <animate attributeName="r" values="2.8;9.5" dur="2.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.7;0" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="{pk_lx:.2f}" y="{pk_ly:.2f}" class="mono" font-size="8.8" font-weight="600" fill="#d4d4d8" text-anchor="{pk_anchor}">PK {peak_wk}</text>
+
+  <text x="36" y="378" class="mono" font-size="8.5" fill="#71717a">-52W</text>
+  <text x="150" y="378" class="mono" font-size="8.5" fill="#71717a" text-anchor="middle">-39W</text>
+  <text x="264" y="378" class="mono" font-size="8.5" fill="#71717a" text-anchor="middle">-26W</text>
+  <text x="378" y="378" class="mono" font-size="8.5" fill="#71717a" text-anchor="middle">-13W</text>
+  <text x="492" y="378" class="mono" font-size="8.5" fill="#9ca3af" text-anchor="end">NOW</text>
 
   <line x1="36" y1="396" x2="492" y2="396" stroke="#21262d" stroke-width="1" />
 
   <!-- 02 // Codebase Spectrum -->
-  <text x="36" y="418" class="mono" font-size="9.5" letter-spacing="1.4" fill="#c9d1d9">02 // CODEBASE SPECTRUM</text>
-  <text x="492" y="418" class="mono" font-size="9" letter-spacing="1" fill="#8b949e" text-anchor="end">H = {entropy:.2f} BITS</text>
+  <text x="36" y="418" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#9ca3af">02 // CODEBASE SPECTRUM</text>
+  <text x="492" y="418" class="mono" font-size="9" letter-spacing="1" fill="#9ca3af" text-anchor="end">H = {entropy:.2f} BITS</text>
   {''.join(spectrum_rects)}
   {''.join(legend_items)}
 
   <!-- 03 // 365-Day Polar Chronograph -->
-  <text x="528" y="170" class="mono" font-size="9.5" letter-spacing="1.4" fill="#c9d1d9">03 // 365-DAY POLAR CHRONOGRAPH</text>
-  <text x="924" y="170" class="mono" font-size="9" letter-spacing="1" fill="#8b949e" text-anchor="end">{active_days}/365 ACTIVE DAYS</text>
+  <text x="528" y="170" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#9ca3af">03 // 365-DAY POLAR CHRONOGRAPH</text>
+  <text x="924" y="170" class="mono" font-size="9" letter-spacing="1" fill="#9ca3af" text-anchor="end">{active_days}/365 ACTIVE DAYS</text>
 
-  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_outer:.1f}" fill="none" stroke="#21262d" stroke-width="1" />
-  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_base:.1f}" fill="none" stroke="#21262d" stroke-width="0.9" />
-  <polygon points="{cx - 3:.1f},{cy - r_outer - 5:.1f} {cx + 3:.1f},{cy - r_outer - 5:.1f} {cx:.1f},{cy - r_outer:.1f}" fill="#8b949e" />
+  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_inner:.1f}" fill="none" stroke="#71717a" stroke-opacity="0.25" stroke-width="0.8" />
+  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_base:.1f}" fill="none" stroke="#71717a" stroke-opacity="0.22" stroke-width="0.8" />
+  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_outer:.1f}" fill="none" stroke="#71717a" stroke-opacity="0.22" stroke-width="0.8" />
+  <line x1="{cx:.1f}" y1="{cy - r_inner:.1f}" x2="{cx:.1f}" y2="{cy - r_outer:.1f}" stroke="#21262d" stroke-width="0.8" stroke-dasharray="2,3" />
+  <line x1="{cx + r_inner:.1f}" y1="{cy:.1f}" x2="{cx + r_outer:.1f}" y2="{cy:.1f}" stroke="#21262d" stroke-width="0.8" stroke-dasharray="2,3" />
+  <line x1="{cx:.1f}" y1="{cy + r_inner:.1f}" x2="{cx:.1f}" y2="{cy + r_outer:.1f}" stroke="#21262d" stroke-width="0.8" stroke-dasharray="2,3" />
+  <line x1="{cx - r_inner:.1f}" y1="{cy:.1f}" x2="{cx - r_outer:.1f}" y2="{cy:.1f}" stroke="#21262d" stroke-width="0.8" stroke-dasharray="2,3" />
+  <polygon points="{cx - 3:.1f},{cy - r_outer - 5:.1f} {cx + 3:.1f},{cy - r_outer - 5:.1f} {cx:.1f},{cy - r_outer:.1f}" fill="#9ca3af" />
+  {''.join(clock_ticks)}
+  {''.join(inner_ticks)}
   {''.join(month_svg)}
-  {peak_marker}
   {''.join(polar_spikes)}
   <path d="{contour_d}" fill="#f0f6fc" fill-opacity="0.045" stroke="#e6edf3" stroke-width="1.4" />
+  {peak_marker}
+  {sweep_group}
 
   <text x="{cx:.1f}" y="{cy - 2:.1f}" class="sans" font-size="28" font-weight="700" fill="#f0f6fc" text-anchor="middle">{total_365}</text>
-  <text x="{cx:.1f}" y="{cy + 13:.1f}" class="mono" font-size="8" letter-spacing="1.2" fill="#8b949e" text-anchor="middle">SIGNALS \u00b7 1Y</text>
-  <text x="{cx:.1f}" y="{cy + 25:.1f}" class="mono" font-size="7.5" letter-spacing="1" fill="#6e7681" text-anchor="middle">PEAK {max_day}/D</text>
+  <text x="{cx:.1f}" y="{cy + 13:.1f}" class="mono" font-size="8" letter-spacing="1.2" fill="#9ca3af" text-anchor="middle">SIGNALS \u00b7 1Y</text>
+  <text x="{cx:.1f}" y="{cy + 25:.1f}" class="mono" font-size="7.5" letter-spacing="1" fill="#71717a" text-anchor="middle">PEAK {max_day}/D</text>
 
-  <text x="528" y="502" class="mono" font-size="9" letter-spacing="0.8" fill="#6e7681">MEAN {mean_day:.2f}/DAY \u00b7 MAX {max_day}/DAY</text>
-  <text x="924" y="502" class="mono" font-size="9" letter-spacing="0.8" fill="#6e7681" text-anchor="end">SYNCED {synced_str}</text>
+  <text x="528" y="502" class="mono" font-size="9" letter-spacing="0.8" fill="#71717a">MEAN {mean_day:.2f}/DAY \u00b7 MAX {max_day}/DAY</text>
+  <text x="924" y="502" class="mono" font-size="9" letter-spacing="0.8" fill="#71717a" text-anchor="end">SYNCED {synced_str}</text>
 </svg>
 '''
 
