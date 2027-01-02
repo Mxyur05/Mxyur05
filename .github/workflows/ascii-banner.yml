@@ -1,4 +1,4 @@
-name: Build Animated Terminal Banner
+name: Build Specimen Telemetry Banner
 
 on:
   push:
@@ -30,7 +30,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate animated SVG banner
+      - name: Generate specimen telemetry SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
         run: python3 scripts/generate_banner.py
 
       - name: Refresh README image cache-busters
@@ -44,7 +48,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: refresh profile banner and stats cache"
+            git commit -m "chore: refresh specimen telemetry banner and cache"
             git pull --rebase origin main
             git push
           fi
